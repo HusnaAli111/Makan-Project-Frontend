@@ -5,10 +5,11 @@ import SignupPage from "./pages/SignupPage";
 import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
+import FoodItems from "./pages/FoodItems"
 import { logout } from "./services/authService";
 
 function App() {
-  function  getUserFromToken (){
+  function getUserFromToken() {
     const token = localStorage.getItem("token");
 
     if (!token) return null;
@@ -34,6 +35,10 @@ function App() {
         <Route
           path="/dashboard"
           element={user ? <Dashboard user={user} /> : <Navigate to="/sign-in" />}
+        />
+        <Route
+          path="/food-items"
+          element={user ? <FoodItems /> : <Navigate to="/sign-in" />}
         />
       </Routes>
     </div>

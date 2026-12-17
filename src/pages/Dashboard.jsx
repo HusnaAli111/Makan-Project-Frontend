@@ -1,10 +1,13 @@
 
+import { useNavigate } from "react-router"
 
 function Dashboard() {
+  const navigate = useNavigate()
+
   return (
     <div>
       <h1>Seller Dashboard</h1>
-      <p>Welcome to Makan!</p>
+      <p>Welcome to Nearby Bites!</p>
 
       <div>
         <h2>My Business</h2>
@@ -15,7 +18,7 @@ function Dashboard() {
       <div>
         <h2>Food Items</h2>
         <p>Add, edit, and delete your menu items.</p>
-        <button>Manage Food Items</button>
+        <button onClick={() => navigate("/food-items")}>Manage Food Items</button>
       </div>
 
       <div>
@@ -24,7 +27,7 @@ function Dashboard() {
         <button>View Orders</button>
       </div>
     </div>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;
