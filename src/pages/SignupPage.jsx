@@ -1,58 +1,75 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import { signUp } from "../services/authService";
+
+import { useState } from "react"
+import { useNavigate } from "react-router"
+import { signUp } from "../services/authService"
 
 function Signup() {
-  const navigate = useNavigate();
-  const [error, setError] = useState("");
+  const navigate = useNavigate()
+  const [error, setError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
+
   const [formData, setFormData] = useState({
-    username: "",
+    name: "",
+    email: "",
     password: "",
     passwordConf: "",
-  });
-  const [ submitting, setSubmitting ] = useState(false)
+    role: "customer"
+  })
 
-  const { username, password, passwordConf } = formData;
+  const { name, email, password, passwordConf, role } = formData
 
-  function handleChange(event){
-    setError("");
-    setFormData({ ...formData, [event.target.name]: event.target.value });
-
+  function handleChange(event) {
+    setError("")
+    setFormData({ ...formData, [event.target.name]: event.target.value })
   }
 
+  async function handleSubmit(event) {
+    event.preventDefault()
 
-  async function handleSubmit(event){
-    event.preventDefault();
     try {
       setSubmitting(true)
-      await signUp(formData);
-      navigate('/sign-in')
+      await signUp(formData)
+      navigate("/sign-in")
     } catch (err) {
-      setError(err.response.data.message);
+      setError(err.response?.data?.message || "Unable to sign up. Please try again.")
       setSubmitting(false)
     }
   }
 
-  function isFormInvalid(){
-    return !(username && password && password === passwordConf);
-  };
+  function isFormInvalid() {
+    return !(name && email && password && password === passwordConf)
+  }
 
   return (
     <main>
       <h1>Sign Up</h1>
       <p className="error">{error}</p>
+
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="username">Username:</label>
+          <label htmlFor="name">Name:</label>
           <input
             type="text"
-            id="username"
-            value={username}
-            name="username"
+            id="name"
+            value={name}
+            name="name"
             onChange={handleChange}
             required
           />
         </div>
+
+        <div>
+          <label htmlFor="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            value={email}
+            name="email"
+            onChange={handleChange}
+            required
+          />
+        </div>
+
         <div>
           <label htmlFor="password">Password:</label>
           <input
@@ -64,6 +81,7 @@ function Signup() {
             required
           />
         </div>
+
         <div>
           <label htmlFor="confirm">Confirm Password:</label>
           <input
@@ -75,12 +93,32 @@ function Signup() {
             required
           />
         </div>
+
         <div>
-          <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
-          <button onClick={() => navigate("/")}>Cancel</button>
+          <label htmlFor="role">Account Type:</label>
+          <select
+            id="role"
+            name="role"
+            value={role}
+            onChange={handleChange}
+          >
+            <option value="customer">Customer</option>
+            <option value="seller">Seller</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="submit" disabled={isFormInvalid() || submitting}>
+            {submitting ? "Signing up..." : "Sign Up"}
+          </button>
+
+          <button type="button" onClick={() => navigate("/")}>
+            Cancel
+          </button>
         </div>
       </form>
     </main>
-  );
+  )
 }
-export default Signup;
+
+export default Signup

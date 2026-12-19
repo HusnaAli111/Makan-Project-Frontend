@@ -7,6 +7,9 @@ import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import FoodItems from "./pages/FoodItems"
 import { logout } from "./services/authService";
+import EditFoodItem from "./pages/EditFoodItem"
+import MyBusiness from "./pages/MyBusiness"
+import EditBusiness from "./pages/EditBusiness"
 
 function App() {
   function getUserFromToken() {
@@ -40,6 +43,18 @@ function App() {
           path="/food-items"
           element={user ? <FoodItems /> : <Navigate to="/sign-in" />}
         />
+        <Route
+    path="/food-items/edit/:id"
+    element={user ? <EditFoodItem /> : <Navigate to="/sign-in" />}
+/>
+<Route
+    path="/my-business"
+    element={user ? <MyBusiness /> : <Navigate to="/sign-in" />}
+/>
+<Route
+    path="/my-business/edit"
+    element={user ? <EditBusiness /> : <Navigate to="/sign-in" />}
+/>
       </Routes>
     </div>
   );

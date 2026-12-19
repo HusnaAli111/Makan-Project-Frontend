@@ -1,0 +1,96 @@
+
+import { useEffect, useState } from "react"
+import { useNavigate, useParams } from "react-router"
+import { getFoodItem, updateFoodItem } from "../services/foodItemServices"
+import { getAllCategories } from "../services/foodItemServices"
+
+function EditFoodItem() {
+    const navigate = useNavigate()
+    const { id } = useParams()
+
+    const [name, setName] = useState("")
+    const [description, setDescription] = useState("")
+    const [price, setPrice] = useState("")
+    const [category, setCategory] = useState("")
+    const [categories, setCategories] = useState([])
+
+    useEffect(() => {
+        async function getData() {
+            const foodItem = await getFoodItem(id)
+
+            setName(foodItem.name)
+            setDescription(foodItem.description)
+            setPrice(foodItem.price)
+            setCategory(foodItem.category._id)
+
+            const categoriesData = await getAllCategories()
+            setCategories(categoriesData)
+        }
+
+        getData()
+    }, [id])
+
+    function handleNameChange(event) {
+        setName(event.target.value)
+    }
+
+    function handleDescriptionChange(event) {
+        setDescription(event.target.value)
+    }
+
+    function handlePriceChange(event) {
+        setPrice(event.target.value)
+    }
+
+    function handleCategoryChange(event) {
+        setCategory(event.target.value)
+    }
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+
+        await updateFoodItem(id, {
+            name,
+            description,
+            price: Number(price),
+            category
+        })
+
+        navigate("/food-items")
+    }
+
+    return (
+        <div>
+            <h1>Edit Food Item</h1>
+
+            <form onSubmit={handleSubmit}>
+                <input type="text" value={name} onChange={handleNameChange}  placeholder="Food name"
+                />
+
+                <input type="text"  value={description} onChange={handleDescriptionChange} placeholder="Description"
+                />
+
+                <input  type="number" value={price} onChange={handlePriceChange}  placeholder="Price in BD"
+                />
+
+                <select value={category} onChange={handleCategoryChange} required>
+                    <option value="">Choose Category</option>
+
+                    {categories.map((cat) => (
+                        <option key={cat._id} value={cat._id}>
+                            {cat.name}
+                        </option>
+                    ))}
+                </select>
+
+                <button type="submit">Update Food Item</button>
+
+                <button type="button" onClick={() => navigate("/food-items")}>
+                    Cancel
+                </button>
+            </form>
+        </div>
+    )
+}
+
+export default EditFoodItem

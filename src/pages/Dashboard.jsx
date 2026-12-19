@@ -12,7 +12,9 @@ function Dashboard() {
       <div>
         <h2>My Business</h2>
         <p>Manage your business information.</p>
-        <button>View Business</button>
+        <button onClick={() => navigate("/my-business")}>
+    View Business
+</button>
       </div>
 
       <div>

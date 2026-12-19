@@ -1,10 +1,12 @@
 
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router"
 
 import {
     getAllFoodItems,
     getAllCategories,
-    createFoodItem
+    createFoodItem,
+    deleteFoodItem
 } from "../services/foodItemServices"
 
 function FoodItems() {
@@ -15,6 +17,7 @@ function FoodItems() {
     const [description, setDescription] = useState("")
     const [price, setPrice] = useState("")
     const [category, setCategory] = useState("")
+    const navigate = useNavigate()
 
     useEffect(() => {
         async function getData() {
@@ -63,6 +66,13 @@ function FoodItems() {
         setFoodItems(updatedFoodItems)
     }
 
+    async function handleDeleteFoodItem(id) {
+    await deleteFoodItem(id)
+
+    const updatedFoodItems = await getAllFoodItems()
+    setFoodItems(updatedFoodItems)
+}
+
     return (
         <div>
             <h1>My Food Items</h1>
@@ -100,6 +110,8 @@ function FoodItems() {
                     <h3>{item.name}</h3>
                     <p>{item.description}</p>
                     <p>{item.price} BD</p>
+                    <button onClick={() => navigate(`/food-items/edit/${item._id}`)}>Edit</button>
+                    <button onClick={() => handleDeleteFoodItem(item._id)}>Delete </button>
                 </div>
             ))}
         </div>
