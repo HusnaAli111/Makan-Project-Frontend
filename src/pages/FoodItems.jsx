@@ -1,34 +1,109 @@
-import { useEffect, useState } from "react";
+
+import { useEffect, useState } from "react"
+
+import {
+    getAllFoodItems,
+    getAllCategories,
+    createFoodItem
+} from "../services/foodItemServices"
 
 function FoodItems() {
-  const [foodItems, setFoodItems] = useState([])
+    const [foodItems, setFoodItems] = useState([])
+    const [categories, setCategories] = useState([])
 
-  useEffect(() => {
-    async function getFoodItems() {
-      try {
-        const response = await api.get("/food-items")
-        setFoodItems(response.data)
-      } catch (error) {
-        console.log(error)
-      }
-    }
-    getFoodItems()
-  }, [])
+    const [name, setName] = useState("")
+    const [description, setDescription] = useState("")
+    const [price, setPrice] = useState("")
+    const [category, setCategory] = useState("")
 
-  return (
-    <div>
-      <h1>My Food Items</h1>
+    useEffect(() => {
+        async function getData() {
+  const categoriesData = await getAllCategories()
+  setCategories(categoriesData)
 
-      {foodItems.map((item) => (
-        <div key={item._id}>
-          <h3>{item.name}</h3>
-          
-          <p>{item.description}</p>
-          <p>Price: {item.price} BD</p>
-        </div>
-      ))}
-    </div>
-  )
+  const foodItemsData = await getAllFoodItems()
+  setFoodItems(foodItemsData)
 }
 
-export default FoodItems;
+        getData()
+    }, [])
+
+    function handleNameChange(event) {
+        setName(event.target.value)
+    }
+
+    function handleDescriptionChange(event) {
+        setDescription(event.target.value)
+    }
+
+    function handlePriceChange(event) {
+        setPrice(event.target.value)
+    }
+
+    function handleCategoryChange(event) {
+        setCategory(event.target.value)
+    }
+
+    async function handleAddFoodItem(event) {
+        event.preventDefault()
+
+        await createFoodItem({
+            name,
+            description,
+            price: Number(price),
+            category
+        })
+
+        setName("")
+        setDescription("")
+        setPrice("")
+        setCategory("")
+
+        const updatedFoodItems = await getAllFoodItems()
+        setFoodItems(updatedFoodItems)
+    }
+
+    return (
+        <div>
+            <h1>My Food Items</h1>
+
+            <h2>Add Food Item</h2>
+
+            <form onSubmit={handleAddFoodItem}>
+                <input type="text" placeholder="Food name" value={name} onChange={handleNameChange}
+                />
+
+                <input type="text" placeholder="Description" value={description} onChange={handleDescriptionChange}
+                />
+
+                <input type="number" placeholder="Price in BD" value={price} onChange={handlePriceChange}
+                />
+
+                <select value={category} onChange={handleCategoryChange}
+                >
+                    <option value="">Choose Category</option>
+
+                    {categories.map((cat) => (
+                        <option key={cat._id} value={cat._id}>
+                            {cat.name}
+                        </option>
+                    ))}
+                </select>
+
+                <button type="submit">Add Food Item</button>
+            </form>
+
+            <h2>My Food Items</h2>
+
+            {foodItems.map((item) => (
+                <div key={item._id}>
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                    <p>{item.price} BD</p>
+                </div>
+            ))}
+        </div>
+    )
+}
+
+export default FoodItems
