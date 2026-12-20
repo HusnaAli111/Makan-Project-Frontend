@@ -29,9 +29,7 @@ function MyBusiness() {
             <p>Business Type: {business.businessType}</p>
             <p>Address: {business.address}</p>
             <p>Status: {business.isApproved ? "Approved" : "Waiting for the Approval"}</p>
-            <button onClick={() => navigate("/my-business/edit")}>
-    Edit Business
-</button>
+            <button onClick={() => navigate("/my-business/edit")}>Edit Business</button>
         </div>
     )
 }

@@ -10,6 +10,7 @@ import { logout } from "./services/authService";
 import EditFoodItem from "./pages/EditFoodItem"
 import MyBusiness from "./pages/MyBusiness"
 import EditBusiness from "./pages/EditBusiness"
+import Orders from "./pages/Order"
 
 function App() {
   function getUserFromToken() {
@@ -54,6 +55,10 @@ function App() {
 <Route
     path="/my-business/edit"
     element={user ? <EditBusiness /> : <Navigate to="/sign-in" />}
+/>
+<Route
+    path="/orders"
+    element={user ? <Orders /> : <Navigate to="/sign-in" />}
 />
       </Routes>
     </div>

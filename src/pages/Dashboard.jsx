@@ -26,7 +26,7 @@ function Dashboard() {
       <div>
         <h2>Orders</h2>
         <p>View customer orders and update their status.</p>
-        <button>View Orders</button>
+        <button onClick={() => navigate("/orders")}>View Orders</button>
       </div>
     </div>
   );
