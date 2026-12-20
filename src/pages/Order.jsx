@@ -34,6 +34,7 @@ function Orders() {
                 orders.map((order) => (
                     <div key={order._id}>
                         <h3>Order #{order._id}</h3>
+                        <p>Customer: {order.customer?.name}</p>
                         <p>Status: {order.status}</p>
                         <p>Total: {order.totalPrice} BD</p>
                         <p>Pickup Time: {order.pickupTime}</p>
@@ -56,10 +57,20 @@ function Orders() {
                             <button onClick={() => handleUpdateStatus(order._id, "Collected")}>Mark as Collected</button>
                         )}
 
+                        <h4>Order Items:</h4>
 
-                        
+                        {order.items.map((item, index) => (
+                            <div key={index}>
+                                <p>Food: {item.foodName}</p>
+                                <p>Quantity: {item.quantity}</p>
+                                <p>Price: {item.priceAtOrder} BD</p>
+                            </div>
+                        ))}
+
+
                     </div>
                 ))
+
             )}
         </div>
     )
