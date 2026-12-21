@@ -26,7 +26,6 @@ function EditFoodItem() {
             const categoriesData = await getAllCategories()
             setCategories(categoriesData)
         }
-
         getData()
     }, [id])
 

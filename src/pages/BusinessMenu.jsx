@@ -9,6 +9,8 @@ function BusinessMenu() {
     const [foodItems, setFoodItems] = useState([])
     const [orderItems, setOrderItems] = useState([])
     const [pickupTime, setPickupTime] = useState("")
+    const [search, setSearch] = useState("")
+const [selectedCategory, setSelectedCategory] = useState("All")
 
     useEffect(() => {
         async function getBusinessData() {
@@ -67,7 +69,7 @@ async function handlePlaceOrder() {
         setOrderItems([])
         setPickupTime("")
     } catch (error) {
-        alert(error.response?.data?.message || error.message)
+        console.log(error)
     }
 }
     if (!business) {
@@ -79,6 +81,17 @@ async function handlePlaceOrder() {
 orderItems.forEach((item) => {
     totalPrice += item.priceAtOrder * item.quantity
 })
+const categories = [
+    ...new Set(foodItems.map((item) => item.category?.name).filter(Boolean))
+]
+
+const filteredFoodItems = foodItems.filter((item) => {
+    const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase())
+
+    const matchesCategory = selectedCategory === "All" ||  item.category?.name === selectedCategory
+
+    return matchesSearch && matchesCategory
+})
 
     return (
         <div>
@@ -88,7 +101,21 @@ orderItems.forEach((item) => {
 
             <h2>Menu</h2>
 
-            {foodItems.map((item) => (
+<input type="text" placeholder="Search food items..."  value={search} onChange={(event) => setSearch(event.target.value)}
+/>
+
+<select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}
+>
+    <option value="All">All Categories</option>
+
+    {categories.map((category) => (
+        <option key={category} value={category}>
+            {category}
+        </option>
+    ))}
+</select>
+
+            {filteredFoodItems.map((item) => (
                 <div key={item._id}>
                     <h3>{item.name}</h3>
                   <p>{item.description}</p>

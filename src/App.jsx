@@ -14,6 +14,8 @@ import Orders from "./pages/Order"
 import BrowseBusinesses from "./pages/BrowseBusinesses"
 import BusinessMenu from "./pages/BusinessMenu"
 import AdminDashboard from "./pages/AdminDashboard"
+import AdminBusinesses from "./pages/AdminBusinesses"
+import Category from "./pages/Category"
 
 function App() {
   function getUserFromToken() {
@@ -39,10 +41,13 @@ function App() {
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage setUser={setUser} />} />
-        <Route
-          path="/dashboard"
-          element={user ? <Dashboard user={user} /> : <Navigate to="/sign-in" />}
-        />
+  <Route path="/dashboard" element={
+        user?.role === "admin" ? <Navigate to="/admin" /> :
+        user?.role === "seller" ? <Dashboard user={user} /> :
+        user?.role === "customer" ? <Navigate to="/browse-businesses" /> :
+        <Navigate to="/sign-in" />
+    }
+/>
         <Route
           path="/food-items"
           element={user ? <FoodItems /> : <Navigate to="/sign-in" />}
@@ -74,6 +79,14 @@ function App() {
 <Route
   path="/admin"
   element={user?.role === "admin" ? <AdminDashboard /> : <Navigate to="/sign-in" />}
+/>
+<Route
+  path="/admin/businesses"
+  element={user?.role === "admin" ? <AdminBusinesses /> : <Navigate to="/sign-in" />}
+/>
+<Route
+    path="/admin/categories"
+    element={user?.role === "admin" ? <Category /> : <Navigate to="/sign-in" />}
 />
 
 

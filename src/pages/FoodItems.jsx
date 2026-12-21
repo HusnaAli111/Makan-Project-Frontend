@@ -27,7 +27,6 @@ function FoodItems() {
   const foodItemsData = await getAllFoodItems()
   setFoodItems(foodItemsData)
 }
-
         getData()
     }, [])
 

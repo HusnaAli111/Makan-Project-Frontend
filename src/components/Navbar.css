@@ -1,0 +1,96 @@
+
+.navbar {
+    background-color: #171717;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    background-color: #F05A0A;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.navbar-links a:hover {
+    color: #F05A0A;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn,
+.signup-btn,
+.logout-btn {
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.login-btn {
+    color: white;
+    border: 1px solid white;
+}
+
+.signup-btn,
+.logout-btn {
+    background-color: #F05A0A;
+    color: white;
+    border: none;
+}
+
+.login-btn:hover {
+    background-color: white;
+    color: #171717;
+}
+
+.signup-btn:hover,
+.logout-btn:hover {
+    background-color: #d94e06;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}

@@ -58,7 +58,6 @@ function Orders({ user }) {
                                 {order.status === "Accepted" && (
                                     <button onClick={() => handleUpdateStatus(order._id, "Preparing")}> Start Preparing</button>
                                 )}
-
                                 {order.status === "Preparing" && (
                                     <button onClick={() => handleUpdateStatus(order._id, "Ready for Pickup")}> Ready for Pickup</button>
                                 )}
