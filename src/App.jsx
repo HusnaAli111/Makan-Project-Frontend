@@ -13,6 +13,7 @@ import EditBusiness from "./pages/EditBusiness"
 import Orders from "./pages/Order"
 import BrowseBusinesses from "./pages/BrowseBusinesses"
 import BusinessMenu from "./pages/BusinessMenu"
+import AdminDashboard from "./pages/AdminDashboard"
 
 function App() {
   function getUserFromToken() {
@@ -69,6 +70,10 @@ function App() {
 <Route
     path="/businesses/:id"
     element={user ? <BusinessMenu /> : <Navigate to="/sign-in" />}
+/>
+<Route
+  path="/admin"
+  element={user?.role === "admin" ? <AdminDashboard /> : <Navigate to="/sign-in" />}
 />
 
 
