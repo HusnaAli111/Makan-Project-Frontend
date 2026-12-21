@@ -10,5 +10,9 @@ export async function updateBusiness(id, businessData) {
     const response = await api.put(`/businesses/${id}`, businessData)
     return response.data
 }
+export async function getAllBusinesses() {
+    const response = await api.get("/businesses")
+    return response.data
+}
 
 

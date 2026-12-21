@@ -11,6 +11,8 @@ import EditFoodItem from "./pages/EditFoodItem"
 import MyBusiness from "./pages/MyBusiness"
 import EditBusiness from "./pages/EditBusiness"
 import Orders from "./pages/Order"
+import BrowseBusinesses from "./pages/BrowseBusinesses"
+import BusinessMenu from "./pages/BusinessMenu"
 
 function App() {
   function getUserFromToken() {
@@ -58,8 +60,18 @@ function App() {
 />
 <Route
     path="/orders"
-    element={user ? <Orders /> : <Navigate to="/sign-in" />}
+    element={user ? <Orders user={user} /> : <Navigate to="/sign-in" />}
 />
+<Route
+    path="/browse-businesses"
+    element={user ? <BrowseBusinesses /> : <Navigate to="/sign-in" />}
+/>
+<Route
+    path="/businesses/:id"
+    element={user ? <BusinessMenu /> : <Navigate to="/sign-in" />}
+/>
+
+
       </Routes>
     </div>
   );
