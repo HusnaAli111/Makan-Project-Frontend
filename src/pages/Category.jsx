@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react"
 import axios from "axios"
+import "./Category.css"
 
 function Category() {
     const [categories, setCategories] = useState([])
@@ -60,19 +61,27 @@ function Category() {
     }
 
     return (
-        <div>
-            <h1>Manage Categories</h1>
+        <div className="category-page">
+            <div className="category-header">
+                <p className="category-label">MAKAN ADMIN</p>
+                <h1>Manage Categories</h1>
+                <p>Organise the food categories available on Makan.</p>
+            </div>
 
-            <form onSubmit={handleSubmit}>
-    <input  placeholder="Category name"  value={name} onChange={(e) => setName(e.target.value)}
+            <div className="category-content">
+            <div className="category-form-card">
+            <h2>{editId ? "Edit Category" : "Add New Category"}</h2>
+
+            <form className="category-form" onSubmit={handleSubmit}>
+    <input className="category-input" placeholder="Category name"  value={name} onChange={(e) => setName(e.target.value)}
     />
 
-    <textarea  placeholder="Category description"   value={description}  onChange={(e) => setDescription(e.target.value)}
+    <textarea className="category-input category-textarea"  placeholder="Category description"   value={description}  onChange={(e) => setDescription(e.target.value)}
     />
 
-    <button type="submit">  Save Category</button>
+    <button className="category-save-btn" type="submit">  Save Category</button>
 
-    <button type="button" onClick={() => {
+    <button className="category-cancel-btn" type="button" onClick={() => {
     setEditId(null)
     setName("")
     setDescription("")
@@ -80,23 +89,31 @@ function Category() {
     Cancel
 </button>
 </form>
+            </div>
 
+            <div className="category-list-section">
             <h2>All Categories</h2>
 
             {categories.length === 0 ? (
-                <p>No categories found.</p>
+                <p className="category-empty">No categories found.</p>
             ) : (
                 categories.map((category) => (
-                    <div key={category._id}>
+                    <div className="category-card" key={category._id}>
+                        <div className="category-card-info">
                         <h3>{category.name}</h3>
                         <p>{category.description}</p>
+                        </div>
 
-                        <button onClick={() => handleEdit(category)}> Edit</button>
+                        <div className="category-card-actions">
+                        <button className="category-edit-btn" onClick={() => handleEdit(category)}> Edit</button>
 
-                        <button onClick={() => handleDelete(category._id)}> Delete </button>
+                        <button className="category-delete-btn" onClick={() => handleDelete(category._id)}> Delete </button>
+                        </div>
                     </div>
                 ))
             )}
+            </div>
+            </div>
         </div>
     )
 }

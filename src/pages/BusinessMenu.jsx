@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react"
 import { useParams } from "react-router"
 import api from "../services/api"
+import "./BusinessMenu.css"
 
 function BusinessMenu() {
     const { id } = useParams()
@@ -94,55 +96,84 @@ const filteredFoodItems = foodItems.filter((item) => {
 })
 
     return (
-        <div>
-            <h1>{business.name}</h1>
-            <p>{business.description}</p>
-            <p>{business.address}</p>
+        <div className="menu-page">
 
-            <h2>Menu</h2>
+            <section className="menu-header">
+                <span className="menu-label">DISCOVER LOCAL FOOD</span>
+                <h1>{business.name}</h1>
+                <p>{business.description}</p>
+                <p>{business.address}</p>
+            </section>
 
-<input type="text" placeholder="Search food items..."  value={search} onChange={(event) => setSearch(event.target.value)}
-/>
+            <section className="menu-content">
 
-<select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}
->
-    <option value="All">All Categories</option>
-
-    {categories.map((category) => (
-        <option key={category} value={category}>
-            {category}
-        </option>
-    ))}
-</select>
-
-            {filteredFoodItems.map((item) => (
-                <div key={item._id}>
-                    <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-             <p>Price: {item.price} BD</p>
-
-                    <button onClick={() => addToOrder(item)}> Add to Order</button>
+                <div className="menu-title">
+                    <h2>Our Menu</h2>
+                    <p>Find something delicious to enjoy.</p>
                 </div>
-            ))}
 
-            <h2>Your Order</h2>
-            <h3>Total: {totalPrice.toFixed(2)} BD</h3>
+                <div className="menu-filters">
+                    <input type="text" placeholder="Search food items..."  value={search} onChange={(event) => setSearch(event.target.value)}
+                    />
 
-            {orderItems.map((item, index) => (
-    <div key={index}>
-        <p>
-            {item.foodName} - {item.quantity} × {item.priceAtOrder} BD
-        </p>
+                    <select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}
+                    >
+                        <option value="All">All Categories</option>
 
-        <button onClick={() => {setOrderItems(orderItems.filter((orderItem) => orderItem.foodItem !== item.foodItem))}}> Remove</button>
-    </div>
-))}
-<h3>Choose Pickup Time</h3>
+                        {categories.map((category) => (
+                            <option key={category} value={category}>
+                                {category}
+                            </option>
+                        ))}
+                    </select>
+                </div>
 
-<input type="datetime-local" value={pickupTime} onChange={(event) => setPickupTime(event.target.value)}
-/>
-<button onClick={handlePlaceOrder}>Place Order</button>
+                <div className="food-grid">
+                    {filteredFoodItems.map((item) => (
+                        <div className="food-card" key={item._id}>
+                            {item.image && (
+                                <img src={item.image} alt={item.name} />
+                            )}
 
+                            <div className="food-card-info">
+                                <h3>{item.name}</h3>
+                                <p>{item.description}</p>
+                                <div className="food-card-bottom">
+                                    <strong>{item.price} BD</strong>
+                                    <button onClick={() => addToOrder(item)}>Add to Order +</button>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                {filteredFoodItems.length === 0 && (
+                    <p className="empty-menu">No food items found.</p>
+                )}
+
+                <div className="order-section">
+                    <h2>Your Order</h2>
+                    <h3>Total: {totalPrice.toFixed(2)} BD</h3>
+
+                    {orderItems.map((item, index) => (
+                        <div className="order-item" key={index}>
+                            <p>
+                                {item.foodName} - {item.quantity} × {item.priceAtOrder} BD
+                            </p>
+
+                            <button onClick={() => {setOrderItems(orderItems.filter((orderItem) => orderItem.foodItem !== item.foodItem))}}>Remove</button>
+                        </div>
+                    ))}
+
+                    <h3>Choose Pickup Time</h3>
+
+                    <input type="datetime-local" value={pickupTime} onChange={(event) => setPickupTime(event.target.value)}
+                    />
+
+                    <button className="place-order-btn" onClick={handlePlaceOrder}>Place Order</button>
+                </div>
+
+            </section>
         </div>
     )
 }

@@ -2,6 +2,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { signUp } from "../services/authService"
+import "./Signup.css"
 
 function Signup() {
   const navigate = useNavigate()
@@ -41,12 +42,15 @@ function Signup() {
   }
 
   return (
-    <main>
+    <main className="signup-page">
+      <div className="signup-card">
+      <p className="signup-brand">MAKAN</p>
       <h1>Sign Up</h1>
+      <p className="signup-subtitle">Create your account and join Makan.</p>
       <p className="error">{error}</p>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+      <form className="signup-form" onSubmit={handleSubmit}>
+        <div className="signup-field">
           <label htmlFor="name">Name:</label>
           <input
             type="text"
@@ -58,7 +62,7 @@ function Signup() {
           />
         </div>
 
-        <div>
+        <div className="signup-field">
           <label htmlFor="email">Email:</label>
           <input
             type="email"
@@ -70,7 +74,7 @@ function Signup() {
           />
         </div>
 
-        <div>
+        <div className="signup-field">
           <label htmlFor="password">Password:</label>
           <input
             type="password"
@@ -82,7 +86,7 @@ function Signup() {
           />
         </div>
 
-        <div>
+        <div className="signup-field">
           <label htmlFor="confirm">Confirm Password:</label>
           <input
             type="password"
@@ -94,7 +98,7 @@ function Signup() {
           />
         </div>
 
-        <div>
+        <div className="signup-field">
           <label htmlFor="role">Account Type:</label>
           <select
             id="role"
@@ -107,16 +111,16 @@ function Signup() {
           </select>
         </div>
 
-        <div>
-          <button type="submit" disabled={isFormInvalid() || submitting}>
+        <div className="signup-buttons">
+          <button className="signup-submit-btn" type="submit" disabled={isFormInvalid() || submitting}>
             {submitting ? "Signing up..." : "Sign Up"}
           </button>
 
-          <button type="button" onClick={() => navigate("/")}>
-            Cancel
+          <button className="signup-cancel-btn" type="button" onClick={() => navigate("/")}>Cancel
           </button>
         </div>
       </form>
+      </div>
     </main>
   )
 }

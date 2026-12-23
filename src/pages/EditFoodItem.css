@@ -1,0 +1,83 @@
+
+.edit-food-page {
+    background: #F7F7F7;
+    color: #171717;
+    padding-bottom: 70px;
+}
+
+.edit-food-title {
+    background: #171717;
+    color: #FFFFFF;
+    font-size: 38px;
+    padding: 50px 9%;
+    margin: 0;
+}
+
+.edit-food-form {
+    max-width: 700px;
+    margin: 45px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.edit-food-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #171717;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.edit-food-input:focus {
+    border-color: #F05A0A;
+    box-shadow: 0 0 0 3px rgba(240, 90, 10, 0.1);
+}
+
+.edit-food-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.update-food-btn,
+.cancel-food-btn {
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.update-food-btn {
+    background: #F05A0A;
+    color: #FFFFFF;
+    border: 1px solid #F05A0A;
+}
+
+.update-food-btn:hover {
+    background: #D94E06;
+}
+
+.cancel-food-btn {
+    background: #FFFFFF;
+    color: #555555;
+    border: 1px solid #DDDDDD;
+}
+
+.cancel-food-btn:hover {
+    background: #F2F2F2;
+}
+
+

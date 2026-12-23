@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react"
 import axios from "axios"
+import "./AdminBusinesses.css"
 
 function AdminBusinesses() {
   const [businesses, setBusinesses] = useState([])
@@ -69,27 +70,44 @@ function AdminBusinesses() {
   }
 
   return (
-    <div>
-      <h1>Manage Businesses</h1>
+    <div className="admin-businesses-page">
+      <div className="admin-businesses-header">
+        <p className="admin-businesses-label">MAKAN ADMIN</p>
+        <h1>Manage Businesses</h1>
+        <p>Review, approve and manage seller businesses.</p>
+      </div>
+
+      <div className="admin-businesses-content">
+      <div className="admin-businesses-summary">
+        <h2>All Businesses</h2>
+        <span>{businesses.length} Businesses</span>
+      </div>
 
       {businesses.length === 0 ? (
-        <p>No businesses found.</p>
+        <p className="admin-businesses-empty">No businesses found.</p>
       ) : (
         businesses.map((business) => (
-          <div key={business._id}>
+          <div className="admin-business-card" key={business._id}>
+            <div className="admin-business-info">
             <h3>{business.name}</h3>
             <p>Type: {business.businessType}</p>
             <p>Address: {business.address}</p>
-            <p>Status: {business.isApproved ? "Approved" : "Pending"}</p>
+            <span className={business.isApproved ? "business-status approved" : "business-status pending"}>
+            {business.isApproved ? "Approved" : "Pending"}
+            </span>
+            </div>
 
+            <div className="admin-business-actions">
             {!business.isApproved && (
-              <button onClick={() => handleApprove(business._id)}> Approve </button>
+              <button className="business-approve-btn" onClick={() => handleApprove(business._id)}> Approve </button>
             )}
 
-            <button onClick={() => handleDelete(business._id)}>Delete </button>
+            <button className="business-delete-btn" onClick={() => handleDelete(business._id)}>Delete </button>
+            </div>
           </div>
         ))
       )}
+      </div>
     </div>
   )
 }

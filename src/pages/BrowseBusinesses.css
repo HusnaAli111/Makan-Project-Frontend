@@ -1,0 +1,171 @@
+.browse-page {
+    background: #FFFFFF;
+    color: #171717;
+}
+
+/* Header */
+
+.browse-header {
+    background: #171717;
+    color: white;
+    padding: 65px 8%;
+}
+
+.browse-header span {
+    color: #F05A0A;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.browse-header h1 {
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.browse-header h1 span {
+    color: #F05A0A;
+    font-size: inherit;
+}
+
+.browse-header p {
+    color: #CCCCCC;
+    font-size: 17px;
+}
+
+/* Main Content */
+
+.browse-content {
+    padding: 45px 8% 70px;
+}
+
+/* Search and Filter */
+
+.browse-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.browse-filters input,
+.browse-filters select {
+    padding: 15px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+
+
+.browse-filters input:focus,
+.browse-filters select:focus {
+    border-color: #F05A0A;
+}
+
+/* Results Heading */
+
+.browse-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.browse-results-heading h2 {
+    font-size: 27px;
+}
+
+.browse-results-heading p {
+    color: #777777;
+}
+
+/* Business Cards */
+
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.browse-business-card {
+    background: white;
+    border: 1px solid #EEEEEE;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.browse-business-card:hover {
+    transform: translateY(-5px);
+}
+
+.browse-business-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.browse-card-info {
+    padding: 22px;
+}
+
+.business-type {
+    color: #F05A0A;
+    background: #FFF5EB;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.browse-card-info h3 {
+    font-size: 21px;
+    margin: 18px 0 10px;
+}
+
+.browse-card-info p {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.browse-card-info .business-address {
+    margin-top: 12px;
+}
+
+.browse-card-info button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: #F05A0A;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.browse-card-info button:hover {
+    background: #d94e06;
+}
+
+/* No Results */
+
+.no-businesses {
+    text-align: center;
+    padding: 60px 20px;
+    background: #FFF5EB;
+    border-radius: 12px;
+}
+
+.no-businesses p {
+    color: #777777;
+    margin-top: 10px;
+}
+
+
+

@@ -1,0 +1,134 @@
+
+.admin-dashboard {
+    min-height: 100vh;
+    background: #FFF5EB;
+    padding-bottom: 60px;
+}
+
+.admin-dashboard-header {
+    background: #171717;
+    color: white;
+    padding: 55px 8%;
+}
+
+.admin-label {
+    color: #F05A0A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.admin-dashboard-header h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.admin-dashboard-header p:last-child {
+    color: #BBBBBB;
+    font-size: 15px;
+}
+
+.admin-dashboard-content {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border-top: 4px solid #171717;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.admin-stat-card p {
+    color: #777777;
+    font-size: 14px;
+    margin: 0 0 18px;
+}
+
+.admin-stat-card h3 {
+    color: #171717;
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.admin-stat-card span {
+    color: #999999;
+    font-size: 12px;
+}
+
+.approved-stat {
+    border-top-color: #25834A;
+}
+
+.pending-stat {
+    border-top-color: #F05A0A;
+}
+
+.users-stat {
+    border-top-color: #777777;
+}
+
+.admin-quick-actions {
+    margin-top: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.admin-quick-actions h2 {
+    color: #171717;
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.admin-quick-actions p:last-child {
+    color: #777777;
+    font-size: 14px;
+    margin: 0;
+}
+
+.admin-action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-action-btn {
+    background: #F05A0A;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.admin-action-btn:hover {
+    background: #D94D05;
+}
+
+.secondary-action {
+    background: #171717;
+}
+
+.secondary-action:hover {
+    background: #333333;
+}
+

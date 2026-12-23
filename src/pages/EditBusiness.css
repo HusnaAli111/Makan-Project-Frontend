@@ -1,0 +1,139 @@
+
+.edit-business-page {
+    background: #F7F7F7;
+    color: #171717;
+    padding-bottom: 70px;
+}
+
+/* Header */
+.edit-business-header {
+    background: #171717;
+    color: #FFFFFF;
+    padding: 50px 9%;
+}
+
+.edit-business-label {
+    color: #F05A0A;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.edit-business-header h1 {
+    font-size: 38px;
+    margin: 15px 0 10px;
+}
+
+.edit-business-header p {
+    color: #CCCCCC;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Form */
+.edit-business-form {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px 40px;
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.edit-form-heading {
+    border-bottom: 1px solid #EEEEEE;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.edit-form-heading h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.edit-form-heading p {
+    color: #888888;
+    font-size: 14px;
+    margin: 0;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.edit-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.edit-form-group input,
+.edit-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #171717;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.edit-form-group input:focus,
+.edit-form-group select:focus {
+    border-color: #F05A0A;
+    box-shadow: 0 0 0 3px rgba(240, 90, 10, 0.1);
+}
+
+/* Buttons */
+.edit-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.update-business-btn,
+.cancel-business-btn {
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.update-business-btn {
+    background: #F05A0A;
+    color: #FFFFFF;
+    border: 1px solid #F05A0A;
+}
+
+.update-business-btn:hover {
+    background: #D94E06;
+}
+
+.cancel-business-btn {
+    background: #FFFFFF;
+    color: #555555;
+    border: 1px solid #DDDDDD;
+}
+
+.cancel-business-btn:hover {
+    background: #F2F2F2;
+}
+
+.edit-business-loading {
+    text-align: center;
+    padding: 50px;
+    color: #777777;
+}
+.edit-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+}
+

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import { getMyBusiness, updateBusiness } from "../services/businessServices"
+import "./EditBusiness.css"
 
 function EditBusiness() {
     const navigate = useNavigate()
@@ -12,6 +13,7 @@ function EditBusiness() {
     const [businessType, setBusinessType] = useState("")
     const [address, setAddress] = useState("")
     const [openingHours, setOpeningHours] = useState("")
+    const [image, setImage] = useState("")
 
     useEffect(() => {
         async function getBusiness() {
@@ -23,6 +25,7 @@ function EditBusiness() {
             setBusinessType(businessData.businessType)
             setAddress(businessData.address)
             setOpeningHours(businessData.openingHours)
+            setImage(businessData.image || "")
         }
 
         getBusiness()
@@ -36,34 +39,44 @@ function EditBusiness() {
             description,
             businessType,
             address,
-            openingHours
+            openingHours,
+            image
         })
 
         navigate("/my-business")
     }
 
     if (!business) {
-        return <p>Loading business information...</p>
+        return <p className="edit-business-loading">Loading business information...</p>
     }
 
     return (
-        <div>
-            <h1>Edit Business</h1>
+        <div className="edit-business-page">
+            <div className="edit-business-header">
+                <span className="edit-business-label">SELLER PORTAL</span>
+                <h1>Edit Business</h1>
+                <p>Update your business details and keep your information up to date.</p>
+            </div>
 
-            <form onSubmit={handleSubmit}>
-                <div>
+            <form className="edit-business-form" onSubmit={handleSubmit}>
+                <div className="edit-form-heading">
+                    <h2>Business Information</h2>
+                    <p>Make changes to your business profile below.</p>
+                </div>
+
+                <div className="edit-form-group">
                     <label>Business Name:</label>
-                    <input type="text" value={name}  onChange={(event) => setName(event.target.value)}
+                    <input type="text" value={name} onChange={(event) => setName(event.target.value)}
                     />
                 </div>
 
-                <div>
+                <div className="edit-form-group">
                     <label>Description:</label>
-                    <input  type="text"  value={description}  onChange={(event) => setDescription(event.target.value)}
+                    <input type="text" value={description} onChange={(event) => setDescription(event.target.value)}
                     />
                 </div>
 
-                <div>
+                <div className="edit-form-group">
                     <label>Business Type:</label>
                     <select value={businessType} onChange={(event) => setBusinessType(event.target.value)}
                     >
@@ -73,21 +86,29 @@ function EditBusiness() {
                     </select>
                 </div>
 
-                <div>
+                <div className="edit-form-group">
                     <label>Address:</label>
-                    <input type="text" value={address}   onChange={(event) => setAddress(event.target.value)}
+                    <input type="text" value={address} onChange={(event) => setAddress(event.target.value)}
                     />
                 </div>
 
-                <div>
+                <div className="edit-form-group">
                     <label>Opening Hours:</label>
-                    <input type="text" value={openingHours} onChange={(event) => setOpeningHours(event.target.value)}   placeholder="Example: 8 AM - 10 PM"
+                    <input type="text" value={openingHours} onChange={(event) => setOpeningHours(event.target.value)} placeholder="Example: 8 AM - 10 PM"
                     />
                 </div>
 
-                <button type="submit">Update Business</button>
+                <div className="edit-form-group">
+                    <label>Business Image URL:</label>
+                    <input type="text"   value={image}   onChange={(event) => setImage(event.target.value)}
+                    />
+                </div>
 
-                <button type="button" onClick={() => navigate("/my-business")}>Cancel </button>
+                <div className="edit-form-actions">
+                    <button className="update-business-btn" type="submit">Update Business</button>
+
+                    <button className="cancel-business-btn" type="button" onClick={() => navigate("/my-business")}>Cancel </button>
+                </div>
             </form>
         </div>
     )

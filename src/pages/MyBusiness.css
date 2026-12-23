@@ -1,0 +1,136 @@
+.my-business-page {
+    background: #F7F7F7;
+    color: #171717;
+    padding-bottom: 70px;
+}
+
+/* Header */
+.my-business-header {
+    background: #171717;
+    color: #FFFFFF;
+    padding: 55px 9%;
+}
+
+.business-label {
+    color: #F05A0A;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.my-business-header h1 {
+    font-size: 40px;
+    margin: 15px 0 10px;
+}
+
+.my-business-header p {
+    color: #CCCCCC;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Business card */
+.business-profile-card {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.business-profile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.business-profile-icon {
+    width: 65px;
+    height: 65px;
+    background: #FFF0E7;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.business-status {
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.business-status.approved {
+    background: #E8F5E9;
+    color: #278344;
+}
+
+.business-status.pending {
+    background: #FFF3E0;
+    color: #B76B00;
+}
+
+.business-profile-card h2 {
+    font-size: 29px;
+    margin: 0 0 10px;
+}
+
+.business-description {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.business-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border-top: 1px solid #EEEEEE;
+    border-bottom: 1px solid #EEEEEE;
+    padding: 25px 0;
+    margin-bottom: 25px;
+}
+
+.detail-label {
+    color: #999999;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.business-detail p {
+    color: #171717;
+    font-size: 15px;
+    margin: 9px 0 0;
+    line-height: 1.5;
+}
+
+.edit-business-btn {
+    background: #F05A0A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.edit-business-btn:hover {
+    background: #D94E06;
+}
+
+.business-loading {
+    padding: 50px;
+    color: #777777;
+    text-align: center;
+}
+

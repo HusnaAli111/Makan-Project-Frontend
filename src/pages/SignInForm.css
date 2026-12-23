@@ -1,0 +1,114 @@
+
+.signin-page {
+    min-height: 100vh;
+    background: #FFF5EB;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.signin-card {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.signin-brand {
+    color: #F05A0A;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.signin-card h1 {
+    color: #171717;
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.signin-subtitle {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.signin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.signin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.signin-field label {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signin-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.signin-field input:focus {
+    border-color: #F05A0A;
+}
+
+.signin-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.signin-submit-btn,
+.signin-cancel-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.signin-submit-btn {
+    background: #F05A0A;
+    color: white;
+}
+
+.signin-submit-btn:hover {
+    background: #D94D05;
+}
+
+.signin-cancel-btn {
+    background: #F1F1F1;
+    color: #333333;
+}
+
+.signin-cancel-btn:hover {
+    background: #E5E5E5;
+}
+
+.signin-card .error {
+    color: #C62828;
+    font-size: 13px;
+    margin-bottom: 15px;
+}

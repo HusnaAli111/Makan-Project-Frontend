@@ -1,0 +1,155 @@
+
+.orders-page {
+    background: #FFFFFF;
+    color: #171717;
+}
+
+/* Header */
+
+.orders-header {
+    background: #171717;
+    color: white;
+    padding: 55px 8%;
+}
+
+.orders-header span {
+    color: #F05A0A;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.orders-header h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.orders-header p {
+    color: #CCCCCC;
+    font-size: 16px;
+}
+
+/* Orders Container */
+
+.orders-container {
+    padding: 45px 8%;
+}
+
+.no-orders {
+    background: #FFF5EB;
+    padding: 50px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+/* Order Card */
+
+.order-card {
+    border: 1px solid #EEEEEE;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.order-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #EEEEEE;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+}
+
+.order-card-heading h3 {
+    font-size: 18px;
+    word-break: break-all;
+}
+
+.order-status {
+    background: #FFF5EB;
+    color: #F05A0A;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.order-card > p {
+    color: #555555;
+    margin-bottom: 12px;
+}
+
+.order-customer {
+    font-weight: bold;
+}
+
+/* Order Items */
+
+.order-items {
+    background: #FFF5EB;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.order-items h4 {
+    margin-bottom: 15px;
+}
+
+.order-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #EADBCD;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item p {
+    color: #555555;
+    margin-bottom: 5px;
+}
+
+/* Buttons */
+
+.order-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.order-actions button,
+.order-action-btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.accept-btn,
+.order-action-btn {
+    background: #F05A0A;
+}
+
+.reject-btn {
+    background: #777777;
+}
+
+.accept-btn:hover,
+.order-action-btn:hover {
+    background: #d94e06;
+}
+
+.reject-btn:hover {
+    background: #555555;
+}
+
+.order-action-btn {
+    margin-top: 20px;
+}
+

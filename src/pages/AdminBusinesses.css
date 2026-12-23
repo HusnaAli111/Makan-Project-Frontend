@@ -1,0 +1,143 @@
+.admin-businesses-page {
+    background: #FFF5EB;
+    padding-bottom: 60px;
+}
+
+.admin-businesses-header {
+    background: #171717;
+    color: white;
+    padding: 55px 8%;
+}
+
+.admin-businesses-label {
+    color: #F05A0A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.admin-businesses-header h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.admin-businesses-header p:last-child {
+    color: #BBBBBB;
+    font-size: 15px;
+}
+
+.admin-businesses-content {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.admin-businesses-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.admin-businesses-summary h2 {
+    color: #171717;
+    font-size: 23px;
+    margin: 0;
+}
+
+.admin-businesses-summary span {
+    background: #FFE5D6;
+    color: #D94D05;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-business-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.admin-business-info h3 {
+    color: #171717;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.admin-business-info p {
+    color: #777777;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.business-status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.business-status.approved {
+    background: #E5F5EA;
+    color: #25834A;
+}
+
+.business-status.pending {
+    background: #FFF0E6;
+    color: #D94D05;
+}
+
+.admin-business-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.business-approve-btn,
+.business-delete-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.business-approve-btn {
+    background: #F05A0A;
+    color: white;
+}
+
+.business-approve-btn:hover {
+    background: #D94D05;
+}
+
+.business-delete-btn {
+    background: #FCECEC;
+    color: #C62828;
+}
+
+.business-delete-btn:hover {
+    background: #F8DADA;
+}
+
+.admin-businesses-empty {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    color: #777777;
+    text-align: center;
+}
+

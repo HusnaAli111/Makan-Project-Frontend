@@ -1,0 +1,124 @@
+
+.signup-page {
+    background: #FFF5EB;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.signup-card {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 470px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.signup-brand {
+    color: #F05A0A;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.signup-card h1 {
+    color: #171717;
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.signup-subtitle {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.signup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.signup-field label {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signup-field input,
+.signup-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    outline: none;
+}
+
+.signup-field input:focus,
+.signup-field select:focus {
+    border-color: #F05A0A;
+}
+
+.signup-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.signup-submit-btn,
+.signup-cancel-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.signup-submit-btn {
+    background: #F05A0A;
+    color: white;
+}
+
+.signup-submit-btn:hover:not(:disabled) {
+    background: #D94D05;
+}
+
+.signup-submit-btn:disabled {
+    background: #E8A17D;
+    cursor: not-allowed;
+}
+
+.signup-cancel-btn {
+    background: #F1F1F1;
+    color: #333333;
+}
+
+.signup-cancel-btn:hover {
+    background: #E5E5E5;
+}
+
+.signup-card .error {
+    color: #C62828;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+

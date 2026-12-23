@@ -9,6 +9,8 @@ import {
     deleteFoodItem
 } from "../services/foodItemServices"
 
+import "./FoodItems.css"
+
 function FoodItems() {
     const [foodItems, setFoodItems] = useState([])
     const [categories, setCategories] = useState([])
@@ -73,46 +75,59 @@ function FoodItems() {
 }
 
     return (
-        <div>
-            <h1>My Food Items</h1>
+        <div className="food-items-page">
+            <div className="food-items-header">
+                <span className="food-items-label">SELLER PORTAL</span>
+                <h1>My Food Items</h1>
+                <p>Manage your menu and keep your food offerings up to date.</p>
+            </div>
 
-            <h2>Add Food Item</h2>
+            <div className="food-form-card">
+                <h2 className="food-section-title">Add Food Item</h2>
 
-            <form onSubmit={handleAddFoodItem}>
-                <input type="text" placeholder="Food name" value={name} onChange={handleNameChange}
-                />
+                <form className="food-item-form" onSubmit={handleAddFoodItem}>
+                    <input className="food-input" type="text" placeholder="Food name" value={name} onChange={handleNameChange}
+                    />
 
-                <input type="text" placeholder="Description" value={description} onChange={handleDescriptionChange}
-                />
+                    <input className="food-input" type="text" placeholder="Description" value={description} onChange={handleDescriptionChange}
+                    />
 
-                <input type="number" placeholder="Price in BD" value={price} onChange={handlePriceChange}
-                />
+                    <input className="food-input" type="number" placeholder="Price in BD" value={price} onChange={handlePriceChange}
+                    />
 
-                <select value={category} onChange={handleCategoryChange}
-                >
-                    <option value="">Choose Category</option>
+                    <select className="food-input" value={category} onChange={handleCategoryChange}
+                    >
+                        <option value="">Choose Category</option>
 
-                    {categories.map((cat) => (
-                        <option key={cat._id} value={cat._id}>
-                            {cat.name}
-                        </option>
+                        {categories.map((cat) => (
+                            <option key={cat._id} value={cat._id}>
+                                {cat.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <button className="add-food-btn" type="submit">Add Food Item +</button>
+                </form>
+            </div>
+
+            <div className="food-list-section">
+                <h2 className="food-section-title">My Food Items</h2>
+
+                <div className="food-items-grid">
+                    {foodItems.map((item) => (
+                        <div className="seller-food-card" key={item._id}>
+                            <div className="seller-food-icon">🍽️</div>
+                            <h3>{item.name}</h3>
+                            <p className="seller-food-description">{item.description}</p>
+                            <p className="seller-food-price">{item.price} BD</p>
+                            <div className="food-card-actions">
+                                <button className="edit-food-btn" onClick={() => navigate(`/food-items/edit/${item._id}`)}>Edit</button>
+                                <button className="delete-food-btn" onClick={() => handleDeleteFoodItem(item._id)}>Delete </button>
+                            </div>
+                        </div>
                     ))}
-                </select>
-
-                <button type="submit">Add Food Item</button>
-            </form>
-
-            <h2>My Food Items</h2>
-
-            {foodItems.map((item) => (
-                <div key={item._id}>
-                    <h3>{item.name}</h3>
-                    <p>{item.description}</p>
-                    <p>{item.price} BD</p>
-                    <button onClick={() => navigate(`/food-items/edit/${item._id}`)}>Edit</button>
-                    <button onClick={() => handleDeleteFoodItem(item._id)}>Delete </button>
                 </div>
-            ))}
+            </div>
         </div>
     )
 }

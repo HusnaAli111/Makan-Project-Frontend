@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router"
 import { getFoodItem, updateFoodItem } from "../services/foodItemServices"
 import { getAllCategories } from "../services/foodItemServices"
+import "./EditFoodItem.css"
 
 function EditFoodItem() {
     const navigate = useNavigate()
@@ -59,20 +60,20 @@ function EditFoodItem() {
     }
 
     return (
-        <div>
-            <h1>Edit Food Item</h1>
+        <div className="edit-food-page">
+            <h1 className="edit-food-title">Edit Food Item</h1>
 
-            <form onSubmit={handleSubmit}>
-                <input type="text" value={name} onChange={handleNameChange}  placeholder="Food name"
+            <form className="edit-food-form" onSubmit={handleSubmit}>
+                <input className="edit-food-input" type="text" value={name} onChange={handleNameChange}  placeholder="Food name"
                 />
 
-                <input type="text"  value={description} onChange={handleDescriptionChange} placeholder="Description"
+                <input className="edit-food-input" type="text"  value={description} onChange={handleDescriptionChange} placeholder="Description"
                 />
 
-                <input  type="number" value={price} onChange={handlePriceChange}  placeholder="Price in BD"
+                <input className="edit-food-input"  type="number" value={price} onChange={handlePriceChange}  placeholder="Price in BD"
                 />
 
-                <select value={category} onChange={handleCategoryChange} required>
+                <select className="edit-food-input" value={category} onChange={handleCategoryChange} required>
                     <option value="">Choose Category</option>
 
                     {categories.map((cat) => (
@@ -82,11 +83,11 @@ function EditFoodItem() {
                     ))}
                 </select>
 
-                <button type="submit">Update Food Item</button>
+                <div className="edit-food-actions">
+                    <button className="update-food-btn" type="submit">Update Food Item</button>
 
-                <button type="button" onClick={() => navigate("/food-items")}>
-                    Cancel
-                </button>
+                    <button className="cancel-food-btn" type="button" onClick={() => navigate("/food-items")}> Cancel</button>
+                </div>
             </form>
         </div>
     )
