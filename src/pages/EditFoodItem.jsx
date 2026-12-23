@@ -12,6 +12,7 @@ function EditFoodItem() {
     const [name, setName] = useState("")
     const [description, setDescription] = useState("")
     const [price, setPrice] = useState("")
+    const [image, setImage] = useState("")
     const [category, setCategory] = useState("")
     const [categories, setCategories] = useState([])
 
@@ -22,6 +23,7 @@ function EditFoodItem() {
             setName(foodItem.name)
             setDescription(foodItem.description)
             setPrice(foodItem.price)
+             setImage(foodItem.image || "")
             setCategory(foodItem.category._id)
 
             const categoriesData = await getAllCategories()
@@ -53,7 +55,8 @@ function EditFoodItem() {
             name,
             description,
             price: Number(price),
-            category
+            category,
+            image
         })
 
         navigate("/food-items")
@@ -72,6 +75,8 @@ function EditFoodItem() {
 
                 <input className="edit-food-input"  type="number" value={price} onChange={handlePriceChange}  placeholder="Price in BD"
                 />
+
+                <input className="edit-food-input" type="text" value={image} onChange={(event) => setImage(event.target.value)} placeholder="Food image URL"/>
 
                 <select className="edit-food-input" value={category} onChange={handleCategoryChange} required>
                     <option value="">Choose Category</option>

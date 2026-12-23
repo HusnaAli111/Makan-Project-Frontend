@@ -1,0 +1,91 @@
+.create-business-page {
+    background: #FFF5EB;
+    padding-bottom: 60px;
+}
+
+.create-business-header {
+    background: #171717;
+    color: white;
+    padding: 65px 8%;
+}
+
+.create-business-label {
+    color: #F05A0A;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.create-business-header h1 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.create-business-header p {
+    color: #cccccc;
+}
+
+.create-business-form {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+}
+
+.create-form-heading {
+    margin-bottom: 25px;
+}
+
+.create-form-heading h2 {
+    color: #171717;
+}
+
+.create-form-heading p {
+    color: #777777;
+}
+
+.create-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.create-form-group label {
+    font-weight: 600;
+    color: #333333;
+}
+
+.create-form-group input,
+.create-form-group select {
+    padding: 13px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.create-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.create-business-btn,
+.cancel-create-btn {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.create-business-btn {
+    background: #F05A0A;
+    color: white;
+}
+
+.cancel-create-btn {
+    background: #eeeeee;
+    color: #171717;
+}

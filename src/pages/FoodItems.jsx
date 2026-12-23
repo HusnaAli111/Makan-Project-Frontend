@@ -18,8 +18,10 @@ function FoodItems() {
     const [name, setName] = useState("")
     const [description, setDescription] = useState("")
     const [price, setPrice] = useState("")
+    const [image, setImage] = useState("")
     const [category, setCategory] = useState("")
     const navigate = useNavigate()
+    
 
     useEffect(() => {
         async function getData() {
@@ -55,12 +57,14 @@ function FoodItems() {
             name,
             description,
             price: Number(price),
-            category
+            category,
+            image
         })
 
         setName("")
         setDescription("")
         setPrice("")
+        setImage("")
         setCategory("")
 
         const updatedFoodItems = await getAllFoodItems()
@@ -94,6 +98,7 @@ function FoodItems() {
 
                     <input className="food-input" type="number" placeholder="Price in BD" value={price} onChange={handlePriceChange}
                     />
+                    <input className="food-input" type="text" placeholder="Food image URL" value={image} onChange={(event) => setImage(event.target.value)}/>
 
                     <select className="food-input" value={category} onChange={handleCategoryChange}
                     >

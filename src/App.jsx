@@ -16,6 +16,7 @@ import BusinessMenu from "./pages/BusinessMenu"
 import AdminDashboard from "./pages/AdminDashboard"
 import AdminBusinesses from "./pages/AdminBusinesses"
 import Category from "./pages/Category"
+import CreateBusiness from "./pages/CreateBusiness"
 
 function App() {
   function getUserFromToken() {
@@ -88,6 +89,7 @@ function App() {
     path="/admin/categories"
     element={user?.role === "admin" ? <Category /> : <Navigate to="/sign-in" />}
 />
+<Route path="/create-business" element={<CreateBusiness />} />
 
 
       </Routes>

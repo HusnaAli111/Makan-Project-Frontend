@@ -14,5 +14,9 @@ export async function getAllBusinesses() {
     const response = await api.get("/businesses")
     return response.data
 }
+export async function createBusiness(businessData) {
+    const response = await api.post("/businesses", businessData)
+    return response.data
+}
 
 
