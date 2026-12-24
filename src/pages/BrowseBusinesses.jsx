@@ -12,6 +12,7 @@ function BrowseBusinesses() {
     const navigate = useNavigate()
 
     useEffect(() => {
+        
         async function getBusinesses() {
             const businessesData = await getAllBusinesses()
             setBusinesses(businessesData)
@@ -20,11 +21,12 @@ function BrowseBusinesses() {
         getBusinesses()
     }, [])
 
+    // filter the businesses based on the search text and selected type
     const filteredBusinesses = businesses.filter((business) => {
+        // check if the business name contains the text entered by the user
         const matchesSearch = business.name.toLowerCase().includes(search.toLowerCase())
 
-        const matchesType =
-            businessType === "All" || business.businessType === businessType
+        const matchesType =businessType === "All" || business.businessType === businessType
 
         return matchesSearch && matchesType
     })
@@ -43,11 +45,7 @@ function BrowseBusinesses() {
             <section className="browse-content">
 
                 <div className="browse-filters">
-                    <input
-                        type="text"
-                        placeholder="Search businesses..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                    <input type="text"   placeholder="Search businesses..." value={search} onChange={(e) => setSearch(e.target.value)}
                     />
 
                     <select
@@ -77,10 +75,7 @@ function BrowseBusinesses() {
                         {filteredBusinesses.map((business) => (
                             <div className="browse-business-card" key={business._id}>
 
-                                <img
-                                    src={business.image || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600"}
-                                    alt={business.name}
-                                />
+                                <img src={business.image || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600"}  alt={business.name} />
 
                                 <div className="browse-card-info">
                                     <span className="business-type">
@@ -95,11 +90,7 @@ function BrowseBusinesses() {
                                         {business.address}
                                     </p>
 
-                                    <button
-                                        onClick={() => navigate(`/businesses/${business._id}`)}
-                                    >
-                                        View Menu →
-                                    </button>
+                                    <button onClick={() => navigate(`/businesses/${business._id}`)}  >   View Menu →  </button>
                                 </div>
 
                             </div>

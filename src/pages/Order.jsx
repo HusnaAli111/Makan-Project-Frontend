@@ -33,21 +33,24 @@ function Orders({ user }) {
 
             <div className="orders-container">
                 {orders.length === 0 ? (
+                    // this message if the orders array is empty
                     <p className="no-orders">No orders found.</p>
                 ) : (
+                    // If orders exist-loop through them and display each order
                     orders.map((order) => (
                         <div className="order-card" key={order._id}>
                             <div className="order-card-heading">
                                 <h3>Order #{order._id}</h3>
                                 <span className="order-status">{order.status}</span>
                             </div>
-
+                            {/* show the customer name only if the logged-in user is a seller */}
                             {user.role === "seller" && (
                                 <p className="order-customer">Customer: {order.customer?.name}</p>
                             )}
 
                             <p>Status: {order.status}</p>
                             <p>Total: {order.totalPrice.toFixed(2)} BD</p>
+                            {/* convert the pickup time into a readable date and time */}
                             <p>Pickup Time: {new Date(order.pickupTime).toLocaleString()}</p>
 
                             <div className="order-items">
@@ -63,6 +66,7 @@ function Orders({ user }) {
 
                             {user.role === "seller" && (
                                 <>
+                                {/* if the order is pending, seller can accept or reject it */}
                                     {order.status === "Pending" && (
                                         <div className="order-actions">
                                             <button className="accept-btn" onClick={() => handleUpdateStatus(order._id, "Accepted")}>Accept</button>

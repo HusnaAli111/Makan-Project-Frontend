@@ -29,6 +29,7 @@ function AdminDashboard() {
   }, [])
 
   useEffect(() => {
+    // get the total number of registered users
   async function getTotalUsers() {
     try {
       const token = localStorage.getItem("token")
@@ -47,8 +48,11 @@ function AdminDashboard() {
   getTotalUsers()
 }, [])
 
+// Calculate the total number of businesses
   const totalBusinesses = businesses.length
+// Count businesses that have been approved
   const approvedBusinesses = businesses.filter((business) => business.isApproved).length
+// Count businesses that are not approved yet
   const pendingBusinesses = businesses.filter((business) => !business.isApproved).length
 
   return (
